@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.NOTES_API="/api/notes"</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ABOUT ME — A Personal Collection</title>
+<meta name="claude:search" content="ABOUT ME is an interactive personal website in a dark monochrome frosted-glass style, opening with a cinematic train video intro. Visitors explore a bento-grid home, a keypad-locked newspaper page, a fan of nine flip cards for songs, and sections for interests, guest notes and little things. Resembles a nostalgic music-player lock screen, personal scrapbook or digital zine.">
+<meta name="theme-color" content="#171717">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=IM+Fell+English:ital@1&family=Inter:wght@200;300;400;500;600;800&family=Playfair+Display:ital,wght@0,400;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/views.css">
+<link rel="stylesheet" href="css/cine.css">
+<link rel="stylesheet" href="css/guest.css">
+<link rel="stylesheet" href="css/wall.css">
+<link rel="stylesheet" href="css/interests.css">
+<link rel="stylesheet" href="css/room.css">
+<link rel="stylesheet" href="css/little.css">
+</head>
+<body data-view="home">
+
+<div id="bg" aria-hidden="true"><img src="assets/welcome.webp" alt=""></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ INTRO ============ -->
+<section id="intro" aria-label="Intro">
+  <div class="stage">
+    <div id="sk" class="sk" aria-hidden="true"><div class="sk-card"></div><div class="sk-line"></div><div class="sk-line s"></div></div>
+    <video id="vA" playsinline webkit-playsinline preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" src="assets/vid-train.mp4" aria-label="The train"></video>
+    <video id="vB" playsinline webkit-playsinline preload="metadata" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" src="assets/vid-b.mp4" aria-label="Inside the train"></video>
+    <div id="sW" class="scene-welcome">
+      <img class="w-bg" src="assets/welcome.webp" alt="">
+      <p class="w-cap">A Personal Collection / December 2026</p>
+      <img class="w-img" src="assets/welcome.webp" alt="Welcome to my site">
+      <div class="w-type" aria-hidden="true">Welcome<span>to my site</span></div>
+    </div>
+  </div>
+  <button id="btnContinue" class="cont" type="button">CONTINUE</button>
+  <button id="btnSkip" class="skip" type="button"><small>TAP ANYWHERE TO SKIP</small>SKIP INTRO <span aria-hidden="true">›</span></button>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <header class="bar">
+    <button class="bar-mark" type="button" data-go="home" aria-label="ABOUT ME — home"><b>ABOUT ME</b><small>A PERSONAL COLLECTION / DECEMBER 2026</small></button>
+    <div class="snd-wrap">
+      <button id="sndPick" class="snd-pick glass" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose background song"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+      <button id="snd" class="snd glass" type="button" aria-pressed="true" aria-label="Sound on or off">
+        <span class="ic"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="now"></span>
+      </button>
+      <div id="sndMenu" class="snd-menu glass" role="menu" hidden><span class="mh">Background song</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="v-home" class="view" aria-label="Home">
+      <div class="mast rv"><h1>ABOUT ME</h1><small>A PERSONAL COLLECTION / DECEMBER 2026</small></div>
+      <div class="hero rv">
+        <p class="kicker">A little piece of my world</p>
+        <p class="big">Somewhere between then &amp; now.</p>
+        <p>Music, memories, little thoughts and everything in between.</p>
+      </div>
+      <div class="bento rv">
+        <button class="tile glass t-personal" type="button" data-go="personal">
+          <span class="art"></span>
+          <svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span class="tile-go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="tile-no">01 / PERSONAL FILE</span><span class="tile-title">About Me</span><span class="tile-desc">A page behind the person.</span>
+        </button>
+        <button class="tile glass t-music" type="button" data-go="music">
+          <span class="art"></span><span class="fan" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></span>
+          <span class="tile-go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="tile-no">02 / SOUNDTRACK</span><span class="tile-title">Music</span><span class="tile-desc">Nine songs, little stories.</span>
+        </button>
+        <button class="tile glass t-guest" type="button" data-go="guest">
+          <span class="art"><i class="np np1"></i><i class="np np2"></i></span>
+          <span class="tile-go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="tile-no">04 / LEAVE A NOTE</span><span class="tile-title">Guest Notes</span><span class="tile-desc">A few words left behind.</span>
+        </button>
+        <button class="tile glass t-interests" type="button" data-go="interests">
+          <span class="art"></span>
+          <span class="tile-go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="tile-no">03 / OFF THE RECORD</span><span class="tile-title">Interests</span><span class="tile-desc">Things I keep coming back to.</span>
+        </button>
+        <button class="tile glass t-little" type="button" data-go="little">
+          <span class="art"></span>
+          <span class="tile-go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="tile-no">05 / MISCELLANEOUS</span><span class="tile-title">Little Things</span><span class="tile-desc">Small details, random thoughts.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PERSONAL (newspaper) -->
+    <section id="v-personal" class="view" aria-label="About Me — special edition" hidden>
+      <button class="back glass" type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+      <article class="paper" id="paper"></article>
+    </section>
+
+    <!-- MUSIC -->
+    <section id="v-music" class="view" aria-label="Soundtrack" hidden>
+      <button class="back glass" type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+      <div class="vhead"><p class="kicker">02 / Soundtrack</p><h2>Nine songs, little stories.</h2><p>Tap a card to turn it over. One card stays open at a time — the background music waits for you.</p></div>
+      <div class="stack-wrap" id="stackWrap"><ul class="stack" id="stack"></ul></div>
+      <div class="now glass idle" id="nowPanel" aria-live="polite">Pick a card.</div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section id="v-interests" class="view" aria-label="Off the record" hidden>
+      <button class="back glass" type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+      <div class="vhead i-head">
+        <p class="kicker">CHAPTER 03 / PERSONAL</p>
+        <h2>Interests.</h2>
+        <p class="i-sub">Things that make me, me.</p>
+        <p class="i-desc">A collection of things I enjoy, explore, and find inspiring.</p>
+        <span class="i-count">07 CATEGORIES</span>
+      </div>
+      <div class="ibento" id="igrid"></div>
+    </section>
+
+    <!-- GUEST NOTES -->
+    <section id="v-guest" class="view" aria-label="Guest notes" hidden>
+      <button class="back glass" type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+      <div class="vhead"><p class="kicker">04 / Leave a note</p><h2>Leave a little note.</h2></div>
+
+      <form class="gn-form glass" id="gnForm" novalidate autocomplete="off">
+        <label class="gn-f"><span class="gn-l">Name <em>optional</em></span>
+          <input id="gnName" type="text" maxlength="30" placeholder="Your name" autocomplete="off"></label>
+        <label class="gn-anon"><input id="gnAnon" type="checkbox"><i aria-hidden="true"></i><span>Send as Anonymous</span></label>
+        <label class="gn-f"><span class="gn-l">Message</span>
+          <textarea id="gnMsg" rows="5" maxlength="500" placeholder="A few words, left behind…"></textarea></label>
+        <div class="gn-hp" aria-hidden="true"><label>Website<input id="gnHp" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="gn-row"><span class="gn-count" id="gnCount">0 / 500</span><span class="gn-hint">Ctrl + Enter to send</span></div>
+        <p class="gn-pub">Your note will be pinned on a shared wall that other visitors can read too. Choose Anonymous to hide your name.</p>
+        <p class="gn-msg" id="gnErr" role="alert" hidden></p>
+        <div class="gn-actions">
+          <button class="gn-send" id="gnSend" type="submit"><span>Send a note</span></button>
+          <button class="gn-ghost" id="gnRetry" type="button" hidden>Try again</button>
+        </div>
+      </form>
+
+      <div class="gn-stage" id="gnStage" hidden>
+        <div class="gn-sky" id="gnSky"><div class="gn-fold" id="gnFold" aria-hidden="true"><i class="fp ft"></i><i class="fp fm"></i><i class="fp fb"></i></div></div>
+        <div class="gn-board glass" id="gnBoard">
+          <div class="gn-slot" id="gnSlot"></div>
+          <div class="gn-old" id="gnOld"></div>
+          <div class="gn-after" id="gnAfter" hidden>
+            <button class="gn-ghost" id="gnAnother" type="button">Leave another note</button>
+            <button class="gn-ghost" type="button" data-go="home">Back home</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gn-owner glass" id="gnOwner" hidden>
+        <p class="kicker">Owner inbox · private</p>
+        <div class="gn-inbox" id="gnInbox"><p class="gn-empty">Loading notes…</p></div>
+      </div>
+    </section>
+
+    <!-- LITTLE THINGS -->
+    <section id="v-little" class="view" aria-label="Little Things" hidden>
+      <button class="back glass" type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+      <div class="vhead"><p class="kicker">Chapter 05 / Scrapbook</p><h2>Little Things.</h2><p>Small things, little joys, random thoughts.</p></div>
+      <div class="lt" id="lt"></div>
+    </section>
+  </main>
+
+  <nav class="dock glass" id="dock" aria-label="Main navigation"></nav>
+
+  <!-- KEYPAD -->
+  <div class="modal" id="keypad" role="dialog" aria-modal="true" aria-label="Personal file access" hidden>
+    <div class="kp glass" id="kp">
+      <p class="kicker">01 / Personal file</p>
+      <h3>Enter the code</h3>
+      <p class="kp-msg" id="kpMsg" aria-live="polite">Six digits</p>
+      <div class="dots" id="kpDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pad" id="kpPad"></div>
+      <button class="kp-close" type="button" id="kpClose">Close</button>
+    </div>
+  </div>
+
+  <!-- DETAIL SHEET -->
+  <div class="ip" id="iPanel" role="dialog" aria-modal="true" aria-labelledby="ipTitle" hidden><div class="ip-wrap"><button class="ip-x glass" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="ip-card glass" id="ipCard"></div></div></div>
+  <div class="modal" id="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-card glass" id="sheetCard"></div>
+  </div>
+</div>
+
+<!-- ============ SCENE 02 — BEYOND THE WINDOW ============ -->
+<div class="cine" id="cine" hidden aria-hidden="true">
+  <div class="c-world" id="cWorld"></div>
+  <div class="room" id="cRoom">
+    <div class="rm-cam" id="cCam">
+      <div class="rm-wall"></div>
+      <div class="rm-win"><div class="rm-view"><span class="rm-trees"></span></div><div class="rm-glass"></div></div>
+      <div class="rm-lamp"></div>
+      <div class="rm-table"></div>
+      <button class="rm-letter" id="cLetter" type="button" aria-label="Open the letter">
+        <span class="lt-back"></span>
+        <span class="lt-flap" id="ltFlap"></span>
+        <span class="lt-paper" id="ltPaper"><span class="lt-dear">Dear you,</span></span>
+        <span class="lt-front"></span>
+      </button>
+    </div>
+    <p class="rm-hint" id="cHint">Tap the letter</p>
+  </div>
+  <div class="c-flick" id="cFlick"></div>
+  <div class="c-vig"></div>
+  <div class="c-grain"></div>
+  <div class="pane" id="cPane">
+    <div class="pane-glass"></div><div class="pane-sheen"></div>
+    <div class="pane-txt"><h2 class="hl" id="cHl">A LITTLE PIECE OF MY WORLD.</h2><p class="sub" id="cSub">Every moment leaves something behind.</p></div>
+  </div>
+  <div class="c-ring" id="cRing"></div>
+  <div class="c-flash" id="cFlash"></div>
+  <div class="c-bar t" id="cBt"></div><div class="c-bar b" id="cBb"></div>
+  <button class="c-skip" id="cSkip" type="button">SKIP <span aria-hidden="true">›</span></button>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cRefract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".005 .010" numOctaves="2" seed="4" result="n"/><feDisplacementMap id="cDm" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/vault.js"></script>
+<script src="js/unlock.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/cine.js"></script>
+<script src="js/app.js"></script>
+<script src="js/netshim.js"></script>
+<script src="js/guest.js"></script>
+<script src="js/wall.js"></script>
+<script src="js/interests.js"></script>
+<script src="js/room.js"></script>
+<script src="js/little-data.js"></script>
+<script src="js/little.js"></script>
+</body>
+</html>
